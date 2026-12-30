@@ -13,6 +13,7 @@ export default function Music({ src = "/music.mp3" }: { src?: string }) {
     const el = audio.current;
     if (!el) return;
     el.volume = 0.5; // iPhones ignore this and use the device volume
+    el.play().catch(() => {}); // Attempt autoplay; browsers may require a user gesture.
 
     const events = ["click", "touchend", "keydown"] as const;
     const stop = () => events.forEach((e) => document.removeEventListener(e, start, true));
@@ -54,6 +55,7 @@ export default function Music({ src = "/music.mp3" }: { src?: string }) {
       <audio
         ref={audio}
         src={src}
+        autoPlay
         loop
         preload="auto"
         onPlay={() => setPlaying(true)}

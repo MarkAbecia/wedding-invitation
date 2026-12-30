@@ -12,9 +12,9 @@ export const wedding = {
   ],
   attire: "Our motif is white, black and purple. Guests may wear any pastel color except purple, black and white.",
   dress: [
-    { who: "Guests", colors: ["#f7a8a8", "#f6c68b", "#a8d8b9", "#a7c7e7", "#d7a9d8"], women: "Dress or formal separates in any color except black or white", men: "Polo, barong or suit and trousers in any color except black or white", avoid: "Black or white clothing, jeans, slippers" },
+    { who: "Guests", colors: ["#f7a8a8", "#f6c68b", "#a8d8b9", "#a7c7e7"], women: "Dress or formal separates in any color except black or white", men: "Polo, barong or suit and trousers in any color except black or white", avoid: "Black or white clothing, jeans, slippers" },
     { who: "Parents and Principal Sponsors", colors: ["#d8c3a5", "#111111"], women: "Beige dress", men: "Beige Barong Tagalog with black trousers", avoid: "Short dresses, sneakers" },
-    { who: "Entourage", colors: ["#4b1d7a", "#111111"], women: "Purple Long Dress", men: "Black suit and white shirt", avoid: "Other shades of purple" },
+    { who: "Entourage", colors: ["#d7a9d8", "#111111"], women: "Purple Long Dress", men: "Black suit and white shirt", avoid: "Other shades of purple" },
   ],
   faq: [
     { q: "Can I bring a plus one?", a: "Seats are limited, so please only reserve what is on your invitation." },

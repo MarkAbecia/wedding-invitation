@@ -113,8 +113,32 @@ export default function Page() {
             })}
           </ol>
         </Slide>
-        <Slide tone="paper"><h2>Dress code</h2><p>{w.attire}</p><DressCode /></Slide>
-        <Slide tone="paper"><h2>Kindly reply</h2><p>Please confirm your attendance by {w.rsvpBy}.</p><RsvpForm /></Slide>
+        <Slide tone="paper">
+          <div className="mx-auto w-full max-w-md px-1 sm:px-2">
+            <div className="mb-3 text-center sm:mb-5">
+              <p className="caps mb-1 sm:mb-2">What to wear</p>
+              <h2 className="mb-1 text-[clamp(1.5rem,7vw,2.25rem)] sm:mb-2!">Dress code</h2>
+              <p className="mx-auto max-w-sm text-sm leading-relaxed opacity-80 sm:text-base">{w.attire}</p>
+            </div>
+
+            <div className="relative overflow-hidden rounded-3xl border border-current/10 bg-white/35 px-3 py-4 shadow-[0_18px_50px_rgba(74,52,66,0.08)] sm:rounded-4xl sm:px-5 sm:py-6">
+              <DressCode />
+            </div>
+          </div>
+        </Slide>
+        <Slide tone="paper">
+          <div className="mx-auto w-full max-w-lg">
+            <div className="mb-5 text-center sm:mb-7">
+              <p className="caps mb-2">The celebration awaits</p>
+              <h2 className="mb-3 text-[clamp(1.75rem,8vw,2.5rem)]">Kindly reply</h2>
+              <div className="mx-auto h-px w-16 bg-current/25" />
+              <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed opacity-75 sm:text-base">
+                Please confirm your attendance by <span className="font-semibold opacity-100">{w.rsvpBy}</span>
+              </p>
+            </div>
+              <RsvpForm />
+          </div>
+        </Slide>
         <Slide tone="photo" photo="/photos/1.jpg">
           <p>See you there, with love</p>
           <h2>{w.groom} &amp; {w.bride}</h2>

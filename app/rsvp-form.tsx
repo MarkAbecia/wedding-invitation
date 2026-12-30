@@ -38,36 +38,61 @@ export default function RsvpForm() {
     );
 
   const field = "grid gap-2";
-  const box = "w-full rounded-full bg-white text-ink";
+  const box = "h-12 w-full border-0 bg-transparent text-ink shadow-none outline-none focus-visible:ring-0";
+
   return (
-    <form onSubmit={submit} className="grid gap-4 text-left">
-      <Label className={field}>Full name<Input className={box} name="name" required maxLength={80} autoComplete="name" /></Label>
-      <Label className={field}>Email<Input className={box} name="email" type="email" required maxLength={120} autoComplete="email" /></Label>
-      <div className={field}>
-        <Label htmlFor="attending">Are you coming?</Label>
-        <Select name="attending" required>
-          <SelectTrigger id="attending" className={box}><SelectValue placeholder="Choose one" /></SelectTrigger>
-          <SelectContent>
-            <SelectItem value="yes">Yes, I will be there</SelectItem>
-            <SelectItem value="no">Sorry, I can’t make it</SelectItem>
-          </SelectContent>
-        </Select>
+    <form onSubmit={submit} className="grid gap-5 text-left">
+      <div className="grid gap-5">
+        <div className={field}>
+          <Label htmlFor="name">Full name</Label>
+          <Input id="name" className={box} name="name" required maxLength={80} autoComplete="name" placeholder="Your full name" />
+        </div>
+        <div className={field}>
+          <Label htmlFor="email">Email address</Label>
+          <Input id="email" className={box} name="email" type="email" required maxLength={120} autoComplete="email" placeholder="you@example.com" />
+        </div>
       </div>
-      <div className={field}>
-        <Label htmlFor="guests">Seats, including you</Label>
-        <Select name="guests" defaultValue="1">
-          <SelectTrigger id="guests" className={box}><SelectValue /></SelectTrigger>
-          <SelectContent><SelectItem value="1">1</SelectItem><SelectItem value="2">2</SelectItem></SelectContent>
-        </Select>
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div className={field}>
+          <Label htmlFor="attending">Will you be attending?</Label>
+          <Select name="attending" required>
+            <SelectTrigger id="attending" className={box}><SelectValue placeholder="Choose an option" /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="yes">Yes, I’ll be there</SelectItem>
+              <SelectItem value="no">Sorry, I can’t make it</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+        <div className={field}>
+          <Label htmlFor="guests">Number of seats</Label>
+          <Select name="guests" defaultValue="1">
+            <SelectTrigger id="guests" className={box}><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="1">1 seat</SelectItem>
+              <SelectItem value="2">2 seats</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
       </div>
-      <Label className={field}>Message or food notes<Textarea className={box} name="message" rows={3} maxLength={500} /></Label>
-      <input name="website" className="absolute -left-[9999px]" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      <Label className="flex items-start gap-3 leading-snug">
-        <Checkbox name="consent" required className="bg-white" />
-        I agree that these details are used only to plan this wedding.
+
+      <div className={field}>
+        <Label htmlFor="message">Message or dietary notes <span className="font-normal opacity-70">(optional)</span></Label>
+        <Textarea id="message" className="min-h-28 w-full rounded-2xl border-white/70 bg-white/95 px-4 py-3 text-ink shadow-sm focus-visible:ring-ink/20" name="message" rows={3} maxLength={500} placeholder="Share a message or let us know about any dietary needs" />
+      </div>
+
+      <input name="website" className="absolute left-[-9999px]" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+
+      <Label className="flex items-start gap-3 rounded-2xl border border-white/50 bg-white/20 px-4 py-3 leading-snug">
+        <Checkbox name="consent" required className="mt-0.5 border-ink/40 bg-white data-[state=checked]:border-ink data-[state=checked]:bg-ink" />
+        <span>I agree that these details may be used only to plan the wedding.</span>
       </Label>
-      {error && <p role="alert">{error}</p>}
-      <Button size="lg" className="rounded-full" disabled={status === "sending"}>{status === "sending" ? "Sending RSVP…" : "Send RSVP"}</Button>
+
+      {error && <p role="alert" className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
+
+      <Button type="submit" size="lg" className="h-12 w-full rounded-full text-base shadow-md" disabled={status === "sending"}>
+        {status === "sending" ? "Sending your RSVP…" : "Send RSVP"}
+      </Button>
     </form>
   );
 }

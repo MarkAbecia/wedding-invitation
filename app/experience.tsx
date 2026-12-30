@@ -39,16 +39,53 @@ export function Gallery() {
 
 export function DressCode() {
   return (
-    <Tabs defaultValue={w.dress[0].who} className="items-center">
-      <TabsList className="h-auto flex-wrap">
-        {w.dress.map((d) => <TabsTrigger key={d.who} value={d.who}>{d.who}</TabsTrigger>)}
+    <Tabs defaultValue={w.dress[0].who} className="mx-auto w-full max-w-3xl gap-6">
+      <TabsList className="mx-auto h-auto w-full max-w-md flex-wrap justify-center gap-1 rounded-full border border-ink/10 bg-white/70 p-1.5 shadow-sm">
+        {w.dress.map((d) => (
+          <TabsTrigger
+            key={d.who}
+            value={d.who}
+            className="flex-1 rounded-full px-5 py-2.5 text-sm font-medium data-[state=active]:bg-ink data-[state=active]:text-white data-[state=active]:shadow-md"
+          >
+            {d.who}
+          </TabsTrigger>
+        ))}
       </TabsList>
+
       {w.dress.map((d) => (
-        <TabsContent key={d.who} value={d.who} className="w-full rounded-2xl bg-white px-6 py-8 text-ink">
-          <div className="mb-6 flex justify-center">
-            {d.colors.map((c) => <i key={c} className="-ml-2 h-14 w-10 rounded-full border-2 border-ink" style={{ background: c }} />)}
+        <TabsContent
+          key={d.who}
+          value={d.who}
+          className="mt-0 w-full overflow-hidden rounded-3xl border border-ink/10 bg-white text-ink shadow-[0_20px_50px_-30px_rgba(36,32,28,0.35)]"
+        >
+          <div className="border-b border-ink/10 px-6 py-7 text-center sm:px-10">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.24em] text-ink/50">Palette</p>
+            <div className="flex justify-center -space-x-3">
+              {d.colors.map((c, i) => (
+                <i
+                  key={c}
+                  className="h-16 w-16 rounded-full border-4 border-white shadow-md ring-1 ring-ink/10 sm:h-20 sm:w-20"
+                  style={{ background: c, zIndex: d.colors.length - i }}
+                  aria-label={`Dress code color ${c}`}
+                  role="img"
+                />
+              ))}
+            </div>
           </div>
-          <p><b>Women:</b> {d.women}</p><p><b>Men:</b> {d.men}</p><p><b>Please avoid:</b> {d.avoid}</p>
+
+          <div className="grid gap-px bg-ink/10 sm:grid-cols-2">
+            <div className="bg-white px-6 py-6 sm:px-8">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-ink/50">Women</p>
+              <p className="leading-relaxed">{d.women}</p>
+            </div>
+            <div className="bg-white px-6 py-6 sm:px-8">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-ink/50">Men</p>
+              <p className="leading-relaxed">{d.men}</p>
+            </div>
+            <div className="bg-ink/[0.035] px-6 py-5 sm:col-span-2 sm:px-8">
+              <p className="text-sm"><span className="font-semibold">Please avoid:</span> {d.avoid}</p>
+            </div>
+          </div>
         </TabsContent>
       ))}
     </Tabs>
